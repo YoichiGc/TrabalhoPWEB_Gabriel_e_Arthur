@@ -13,12 +13,28 @@
 <div class="card"> 
     <div class="card-body"> 
       
-        <form action="{{ isset($author) ? route('authors.update', $author) : route('authors.store') }}" method="POST">
+        <form action="{{ isset($author) ? route('authors.update', $author) : route('authors.store') }}" method="POST" enctype="multipart/form-data">
             @csrf 
             @if(isset($author))
                 @method('PUT') 
             @endif
             
+            @if(isset($author) && $author->photo)
+                <div class="mb-3 text-center">
+                    <img src="{{ asset('storage/' . $author->photo) }}" alt="{{ $author->name }}" 
+                         class="rounded-circle mb-2" style="width: 150px; height: 150px; object-fit: cover;">
+                    <p class="text-muted">Foto atual</p>
+                </div>
+            @endif
+
+            <div class="mb-3">
+                <label for="photo" class="form-label">Foto</label>
+                <input type="file" class="form-control @error('photo') is-invalid @enderror" 
+                       id="photo" name="photo" accept="image/*">
+                @error('photo')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
           
             <div class="mb-3">
                 <label for="name" class="form-label">Nome *</label>

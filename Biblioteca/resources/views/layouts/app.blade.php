@@ -263,6 +263,18 @@
                 <a href="{{ route('categories.index') }}" class="list-group-item list-group-item-action {{ Request::is('categories*') ? 'active' : '' }}">
                     🏷️ Categorias
                 </a>
+                <a href="{{ route('clients.index') }}" class="list-group-item list-group-item-action {{ Request::is('clients*') ? 'active' : '' }}">
+                    👥 Clientes
+                </a>
+                <a href="{{ route('emprestimos.index') }}" class="list-group-item list-group-item-action {{ Request::is('emprestimos*') ? 'active' : '' }}">
+                    📚 Empréstimos
+                </a>
+                <a href="{{ route('charts.index') }}" class="list-group-item list-group-item-action {{ Request::is('graficos') ? 'active' : '' }}">
+                    📊 Gráficos
+                </a>
+                <a href="{{ route('reports.index') }}" class="list-group-item list-group-item-action {{ Request::is('relatorios') ? 'active' : '' }}">
+                    📄 Relatórios
+                </a>
             </div>
         </div>
     </div>
@@ -274,5 +286,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    @stack('scripts')
 </body>
 </html>

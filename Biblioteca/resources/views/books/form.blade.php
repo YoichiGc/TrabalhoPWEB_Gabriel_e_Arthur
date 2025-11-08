@@ -12,12 +12,28 @@
 
 <div class="card"> 
     <div class="card-body"> 
-        <form action="{{ isset($book) ? route('books.update', $book) : route('books.store') }}" method="POST">
+        <form action="{{ isset($book) ? route('books.update', $book) : route('books.store') }}" method="POST" enctype="multipart/form-data">
             @csrf 
             @if(isset($book))
                 @method('PUT') 
             @endif
             
+            @if(isset($book) && $book->image)
+                <div class="mb-3 text-center">
+                    <img src="{{ asset('storage/' . $book->image) }}" alt="{{ $book->title }}" 
+                         class="mb-2" style="max-width: 200px; max-height: 300px; object-fit: cover;">
+                    <p class="text-muted">Imagem atual</p>
+                </div>
+            @endif
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Imagem da Capa</label>
+                <input type="file" class="form-control @error('image') is-invalid @enderror" 
+                       id="image" name="image" accept="image/*">
+                @error('image')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
        
             <div class="row">
                 <div class="col-md-8"> 

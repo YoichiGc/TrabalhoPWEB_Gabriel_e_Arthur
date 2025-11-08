@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Author;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AuthorController extends Controller
 {
@@ -45,10 +46,17 @@ class AuthorController extends Controller
             'name' => 'required|string|max:255',
             'nationality' => 'nullable|string|max:255',
             'birth_date' => 'nullable|date',
-            'biography' => 'nullable|string'
+            'biography' => 'nullable|string',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
-        Author::create($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('authors', 'public');
+        }
+
+        Author::create($data);
 
         return redirect()->route('authors.index')
             ->with('success', 'Autor criado com sucesso!');
@@ -73,10 +81,21 @@ class AuthorController extends Controller
             'name' => 'required|string|max:255',
             'nationality' => 'nullable|string|max:255',
             'birth_date' => 'nullable|date',
-            'biography' => 'nullable|string'
+            'biography' => 'nullable|string',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
-        $author->update($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('photo')) {
+            // Remove foto antiga se existir
+            if ($author->photo) {
+                Storage::disk('public')->delete($author->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('authors', 'public');
+        }
+
+        $author->update($data);
 
         return redirect()->route('authors.index')
             ->with('success', 'Autor atualizado com sucesso!');
@@ -85,6 +104,11 @@ class AuthorController extends Controller
    
     public function destroy(Author $author)
     {
+        // Remove foto se existir
+        if ($author->photo) {
+            Storage::disk('public')->delete($author->photo);
+        }
+
         $author->delete();
 
         return redirect()->route('authors.index')

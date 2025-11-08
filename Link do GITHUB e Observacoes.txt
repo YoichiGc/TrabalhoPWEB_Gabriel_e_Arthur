@@ -1,0 +1,5 @@
+https://github.com/YoichiGc/TrabalhoPWEB_Gabriel_e_Arthur
+
+Professor, eu consegui arrumar o problema que tava dando ao criar um novo autor, 
+n consegui apenas mudar para cascade, entao fica dando erro ao tentar deletar
+um autor que tem livro cadastrado

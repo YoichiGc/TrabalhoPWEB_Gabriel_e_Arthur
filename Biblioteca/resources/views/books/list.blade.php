@@ -63,6 +63,7 @@
         <table class="table table-striped table-hover border-0"> 
             <thead class="table-dark"> 
                 <tr>
+                    <th class="border-0">Imagem</th>
                     <th class="border-0">ID</th>
                     <th class="border-0">Título</th>
                     <th class="border-0">ISBN</th>
@@ -76,6 +77,15 @@
             <tbody>
                 @foreach($books as $book) 
                 <tr>
+                    <td class="border-0">
+                        @if($book->image)
+                            <img src="{{ asset('storage/' . $book->image) }}" alt="{{ $book->title }}" 
+                                 style="width: 50px; height: 70px; object-fit: cover;">
+                        @else
+                            <img src="{{ asset('images/default-book.png') }}" alt="Sem imagem" 
+                                 style="width: 50px; height: 70px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/50x70'">
+                        @endif
+                    </td>
                     <td class="border-0">{{ $book->id }}</td>
                     <td class="border-0">{{ $book->title }}</td>
                     <td class="border-0">{{ $book->isbn }}</td>

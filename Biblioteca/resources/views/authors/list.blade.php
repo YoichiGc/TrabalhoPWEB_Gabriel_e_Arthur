@@ -70,6 +70,7 @@
                 <table class="table table-striped table-hover border-0"> 
                     <thead class="table-dark"> 
                         <tr>
+                            <th class="border-0">Foto</th>
                             <th class="border-0">ID</th>
                             <th class="border-0">Nome</th>
                             <th class="border-0">Nacionalidade</th>
@@ -81,6 +82,15 @@
                     <tbody>
                         @foreach($authors as $author) 
                         <tr>
+                            <td class="border-0">
+                                @if($author->photo)
+                                    <img src="{{ asset('storage/' . $author->photo) }}" alt="{{ $author->name }}" 
+                                         class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;">
+                                @else
+                                    <img src="{{ asset('images/default-author.png') }}" alt="Sem foto" 
+                                         class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/50'">
+                                @endif
+                            </td>
                             <td class="border-0">{{ $author->id }}</td> 
                             <td class="border-0">{{ $author->name }}</td> 
                             <td class="border-0">{{ $author->nationality ?? 'Não informado' }}</td> 

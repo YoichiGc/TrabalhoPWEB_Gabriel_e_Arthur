@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\Author;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -69,12 +70,18 @@ class BookController extends Controller
             'publication_year' => 'required|integer|min:1000|max:' . date('Y'),
             'pages' => 'required|integer|min:1',
             'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'author_id' => 'required|exists:authors,id',
             'category_id' => 'required|exists:categories,id'
         ]);
 
-      
-        Book::create($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('books', 'public');
+        }
+
+        Book::create($data);
 
         return redirect()->route('books.index')
             ->with('success', 'Livro criado com sucesso!');
@@ -100,18 +107,28 @@ class BookController extends Controller
     
     public function update(Request $request, Book $book)
     {
-    
         $request->validate([
             'title' => 'required|string|max:255',
             'isbn' => 'required|string|unique:books,isbn,' . $book->id,
             'publication_year' => 'required|integer|min:1000|max:' . date('Y'),
             'pages' => 'required|integer|min:1',
             'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'author_id' => 'required|exists:authors,id',
             'category_id' => 'required|exists:categories,id'
         ]);
 
-        $book->update($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('image')) {
+            // Remove imagem antiga se existir
+            if ($book->image) {
+                Storage::disk('public')->delete($book->image);
+            }
+            $data['image'] = $request->file('image')->store('books', 'public');
+        }
+
+        $book->update($data);
 
         return redirect()->route('books.index')
             ->with('success', 'Livro atualizado com sucesso!');
@@ -120,6 +137,11 @@ class BookController extends Controller
    
     public function destroy(Book $book)
     {
+        // Remove imagem se existir
+        if ($book->image) {
+            Storage::disk('public')->delete($book->image);
+        }
+
         $book->delete();
 
         return redirect()->route('books.index')
